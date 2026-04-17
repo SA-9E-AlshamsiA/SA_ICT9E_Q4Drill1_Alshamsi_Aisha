@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Q4 Drill 1</title>
+</head>
+<body>
+ 
+    <!-- ===== HEADER ===== -->
+    <header class="site-header text-center py-4">
+        <div class="container">
+            <h1 class="main-title">˗ˏˋELECTRACKERˎˊ˗</h1>
+            <!-- Subheading -->
+            <h2 class="sub-title">Electricity Consumption Classifier</h2>
+            <!-- Paragraph with additional info -->
+            <p class="header-desc">
+                Know your energy footprint. Enter the number of kilowatt-hours you consume each month below and 
+                determine your consumption category, ranging from heavy user to lifeline.
+            </p>
+        </div>
+    </header>
+ 
+    <!-- ===== MAIN CLASSIFIER ===== -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+ 
+                <!-- classifier card -->
+                <div class="classifier-card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <!-- Animated electric icon -->
+                        <div class="bolt-icon mb-3">.𖥔 ݁ ˖ ϟ ⚡︎ ϟ ˖ ݁ 𖥔.</div>
+                        <h3 class="card-heading">Enter Your kWh Usage</h3>
+                        <p class="card-subtext">Monthly electricity consumption in kilowatt-hours (kWh)</p>
+                    </div>
+ 
+                    <!-- Input Group -->
+                    <div class="input-group mb-3 kwh-input-group">
+                        <span class="input-group-text kwh-label">kWh</span>
+                        <input
+                            type="number"
+                            class="form-control kwh-input"
+                            id="consumption"
+                            placeholder="e.g. 250"
+                            min="0"
+                            aria-label="Kilowatt-hour input"
+                        >
+                    </div>
+ 
+                    <!-- error message -->
+                    <p id="error-msg" class="error-text fst-italic mb-3"></p>
+ 
+                    <!-- classify button  -->
+                    <div class="d-grid">
+                        <button
+                            type="button"
+                            class="btn classify-btn btn-lg"
+                            onclick="checkClass()"
+                        >
+                            Classify Consumption
+                        </button>
+                    </div>
+ 
+                    <!-- result display (only appears when results are in) -->
+                    <div id="result-box" class="result-box mt-4" style="display: none;">
+                        <div class="result-icon" id="result-icon">⚡︎ ⋆.˚</div>
+                        <h4 class="result-category" id="result-category">—</h4>
+                        <p class="result-range" id="result-range">—</p>
+                        <p class="result-desc" id="result-desc">—</p>
+                    </div>
+                </div>
+ 
+            </div>
+        </div>
+    </main>
+ 
+    <!-- ===== CLASSIFICATION TABLE SECTION ===== -->
+    <section class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+            <div class="table-section">
+                <h3 class="table-section-title text-center mb-4">⊹₊⋆ Classification Table ⋆˚꩜｡</h3>
+                <!-- Bootstrap table -->
+                <div class="table-wrapper">
+                    <table class="table table-bordered table-hover classification-table text-center">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Usage (kWh)</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="tier-lifeline">
+                                <td>✨ Lifeline Consumer</td>
+                                <td>0 – 100</td>
+                                <td>Discounted electricity rates to help low-income households.</td>
+                            </tr>
+                            <tr class="tier-low">
+                                <td>🍃 Low Consumption</td>
+                                <td>101 – 200</td>
+                                <td>Normal residential rate.</td>
+                            </tr>
+                            <tr class="tier-avg">
+                                <td>🏠 Average Consumption</td>
+                                <td>201 – 300</td>
+                                <td>Typical electricity usage.</td>
+                            </tr>
+                            <tr class="tier-high">
+                                <td>⚠️ High Consumption</td>
+                                <td>301 – 500</td>
+                                <td>Higher electricity usage.</td>
+                            </tr>
+                            <tr class="tier-vhigh">
+                                <td>🚨 Very High Consumption</td>
+                                <td>Above 500</td>
+                                <td>Heavy electricity users.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+ 
+                <!-- extra info -->
+                <p class="info-text mt-3">
+                    <strong>Note:</strong> The standard Meralco electricity consumption tiers used in the Philippines serve as the basis for classification. While very high consumers may be subjected to additional fees, Lifeline                                                        customers benefit from subsidized rates.
+                </p>
+ 
+                <!--source links -->
+                <p class="info-text">
+                    📚 <strong>Sources:</strong>
+                    <a href="https://www.meralco.com.ph" target="_blank" class="source-link">Meralco Official Site</a> |
+                    <a href="https://www.doe.gov.ph" target="_blank" class="source-link">Department of Energy PH</a> |
+                    <a href="https://www.w3schools.com/js/" target="_blank" class="source-link">W3Schools JavaScript</a> |
+                    <a href="https://getbootstrap.com/docs/5.3" target="_blank" class="source-link">Bootstrap 5 Docs</a>
+                </p>
+            </div><!-- end table-section -->
+            </div>
+        </div>
+    </section>
+ 
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer text-center py-4 mt-5">
+        <p class="footer-text">ELECTRACKER &mdash; Electricity Consumption Classifier &copy; 2025 | Q4 Drill 1</p>
+    </footer>
+ 
+    <!-- ===== GOOD JOB POPUP ===== -->
+    <div id="praise-overlay" class="praise-overlay" onclick="closePraise()">
+        <div class="praise-card" onclick="event.stopPropagation()">
+            <!-- Confetti dots (pure CSS) -->
+            <div class="confetti-wrap" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+ 
+            <div class="praise-icon" id="praise-icon">ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧</div>
+            <h2 class="praise-title" id="praise-title">Great job!</h2>
+            <p class="praise-msg" id="praise-msg">Keep up the low consumption!!</p>
+            <p class="praise-sub" id="praise-sub">By doing so, you're saving our environment too!</p>
+ 
+            <button class="btn praise-close-btn mt-3" onclick="closePraise()">
+                ༘˚⋆𐙚｡Thank you ⋆𖦹.✧˚
+            </button>
+        </div>
+    </div>
+ 
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- External JS -->
+    <script src="main.js"></script>
+ 
+</body>
+</html>
+ 
+ 
